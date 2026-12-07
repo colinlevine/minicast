@@ -175,6 +175,7 @@ def main(argv=None):
                     help="generate captions first if the video has no .srt" + (
                         "" if has_captions else " (needs the caption add-on: see README, Install step 2)"))
     args = ap.parse_args(argv)
+    print("Starting minicast...", flush=True)  # the first few seconds are silent otherwise
 
     path = os.path.abspath(args.file)
     if not os.path.isfile(path):
@@ -201,13 +202,6 @@ def main(argv=None):
     if args.subs and not os.path.isfile(subs):
         sys.exit(f"Subtitle file not found: {subs}")
     vtt = srt_to_vtt(subs) if os.path.isfile(subs) else None
-    if os.name == "nt":
-        print("If the TV can't reach this PC, allow the port (run PowerShell as Administrator):\n"
-              f'  New-NetFirewallRule -DisplayName "minicast {args.port}" -Direction Inbound '
-              f"-Protocol TCP -LocalPort {args.port} -Action Allow -Profile Private\n")
-    else:
-        print(f"If the TV can't reach this machine, open TCP port {args.port} in your firewall "
-              f"(e.g. sudo ufw allow {args.port}/tcp).\n")
 
     cast, browser = pick_device(args.device)
     cast.wait(timeout=15)
@@ -252,14 +246,17 @@ def main(argv=None):
             mc.enable_subtitle(1)  # play_media only attaches the track; this turns it on
         except Exception as e:
             print(f"(couldn't turn captions on: {e})")
+    last_line = None
     try:
         while True:
             time.sleep(5)
             mc.update_status()
             st = mc.status
             pos, dur = st.adjusted_current_time, st.duration
-            print(f"[{time.strftime('%H:%M:%S')}] {st.player_state:<10} "
-                  f"{fmt(pos)} / {fmt(dur)}", flush=True)
+            line = f"{st.player_state:<10} {fmt(pos)} / {fmt(dur)}"
+            if line != last_line:  # e.g. while paused, print once instead of every 5 seconds
+                print(f"[{time.strftime('%H:%M:%S')}] {line}", flush=True)
+                last_line = line
             if st.idle_reason == "FINISHED" or (dur and pos and pos > dur - 30):
                 save_position(key, None)  # watched to the end: next run starts fresh
             elif st.player_state in ("PLAYING", "PAUSED") and pos and pos > 10:
