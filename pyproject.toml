@@ -1,0 +1,30 @@
+[project]
+name = "minicast"
+version = "0.1.0"
+description = "Cast a local video file to a Chromecast or Google TV and control it with the TV remote."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["pychromecast>=14"]
+
+[project.optional-dependencies]
+# Caption generation (captions/make_srt.py). Also needs ffmpeg on PATH.
+captions = [
+    "faster-whisper>=1.1",
+    "nvidia-cublas-cu12",
+    "nvidia-cudnn-cu12==9.*",
+]
+
+[project.scripts]
+minicast = "minicast:main"
+minicast-captions = "minicast_captions.make_srt:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["minicast"]
+# The repo folder is "captions/"; it installs under a specific name to avoid clashing with other packages.
+packages = ["minicast_captions"]
+package-dir = { "minicast_captions" = "captions" }

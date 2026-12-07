@@ -1,0 +1,22 @@
+# Media you cast (large, personal)
+*.mp4
+*.m4v
+*.webm
+*.mkv
+*.mov
+*.mp3
+
+# Generated captions (and make_srt.py's in-progress chunks)
+*.srt
+*.vtt
+*.srt.parts/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build output
+build/
+*.egg-info/

@@ -1,0 +1,5 @@
+# Only needed for captions/make_srt.py (caption generation). Also requires ffmpeg on PATH.
+faster-whisper>=1.1
+# NVIDIA GPU acceleration (optional; without these it falls back to the much slower CPU)
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
