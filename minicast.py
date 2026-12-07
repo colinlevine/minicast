@@ -214,6 +214,12 @@ def main(argv=None):
     if not cast.socket_client.is_connected:
         browser.stop_discovery()
         sys.exit(f"Could not connect to {cast.cast_info.friendly_name}.")
+    from pychromecast import IDLE_APP_ID
+    # Another app (e.g. Spotify) holding the TV keeps our video from loading: close it first.
+    # Not cast.is_idle: that also says idle when the TV is on another input.
+    if cast.app_id not in (None, IDLE_APP_ID):
+        print(f"Closing {cast.app_display_name or cast.app_id} on the TV...")
+        cast.quit_app()
     ip = lan_ip_towards(cast.cast_info.host)
     url_path = "/" + quote(title)
     server = ThreadingHTTPServer(("0.0.0.0", args.port), make_handler(path, url_path, ctype, vtt))
