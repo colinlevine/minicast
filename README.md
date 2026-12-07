@@ -69,7 +69,9 @@ minicast movie.mp4 --make-captions     # makes movie.srt if it's missing, then c
 minicast-captions movie.mp4            # only makes movie.srt
 ```
 
-Without the add-on, `--make-captions` stops with a message explaining how to add it. More details, like speed and the model download, are in [`captions/`](captions/).
+How it works: ffmpeg pulls the audio out of the video, and OpenAI's Whisper speech-recognition model (the English-only `small.en` size, run through [faster-whisper](https://github.com/SYSTRAN/faster-whisper)) transcribes it with a timestamp for each word. The audio is processed in roughly 5-minute chunks, split at quiet moments so no words get cut in half, and the words are grouped into one-line captions that break at pauses and sentence ends. It runs on an NVIDIA GPU if you have one (an hour of video takes a few minutes) and falls back to the CPU otherwise (much slower). The model (about 460 MB) downloads on first use, and everything runs locally: no audio leaves your computer.
+
+Without the add-on, `--make-captions` stops with a message explaining how to add it. More details are in [`captions/`](captions/).
 
 ## Troubleshooting
 
