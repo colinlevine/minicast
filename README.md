@@ -30,7 +30,7 @@ minicast installs with [uv](https://docs.astral.sh/uv/), which also takes care o
   uv tool install "minicast[captions] @ git+https://github.com/colinlevine/minicast"
   ```
 
-Changed your mind later? Run the other command with `--reinstall` added to switch.
+Changed your mind later? Just run the other command. uv updates the existing install to match, so you don't need to uninstall first.
 
 **3. Close your terminal and open a new one**, then check it works:
 
@@ -76,6 +76,8 @@ Without the add-on, `--make-captions` stops with a message explaining how to add
 ## Troubleshooting
 
 - **`invalid peer certificate` during install:** some networks and antivirus programs inspect secure connections. Add `--system-certs` so uv trusts your system's certificates: `uv tool install --system-certs git+https://github.com/colinlevine/minicast`.
+- **`ModuleNotFoundError: No module named 'minicast'`:** the install is broken, usually because an earlier install or switch was interrupted (for example, minicast was still running, or antivirus locked a file). Close any running minicast, then run your install command again with `--reinstall` added, which rebuilds it from scratch. For example: `uv tool install --reinstall "minicast[captions] @ git+https://github.com/colinlevine/minicast"`.
+
 ## Running from source
 
 Prefer not to install? Clone the repo and run the script directly (Python 3.11+):

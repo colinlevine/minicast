@@ -137,8 +137,8 @@ def check_codecs(path, ctype):
 
 
 def pick_device(name):
+    print("Discovering Chromecasts...", flush=True)
     import pychromecast
-    print("Discovering Chromecasts...")
     if name:
         casts, browser = pychromecast.get_listed_chromecasts(friendly_names=[name], timeout=10)
     else:
@@ -175,7 +175,6 @@ def main(argv=None):
                     help="generate captions first if the video has no .srt" + (
                         "" if has_captions else " (needs the caption add-on: see README, Install step 2)"))
     args = ap.parse_args(argv)
-    print("Starting minicast...", flush=True)  # the first few seconds are silent otherwise
 
     path = os.path.abspath(args.file)
     if not os.path.isfile(path):
