@@ -5,6 +5,7 @@
 *.mkv
 *.mov
 *.mp3
+*.wav
 
 # Generated captions (and make_srt.py's in-progress chunks)
 *.srt
