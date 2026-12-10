@@ -1,6 +1,6 @@
 # Captions (extra utility)
 
-Generates captions for a video from its audio, using [faster-whisper](https://github.com/SYSTRAN/faster-whisper). It writes a `.srt` file next to the video, which minicast then shows on the TV automatically.
+Generates captions for a video or audio file (`.mp3`, `.wav`, etc.), using [faster-whisper](https://github.com/SYSTRAN/faster-whisper). It writes a `.srt` file next to the file, which minicast then shows on the TV automatically.
 
 It's an optional add-on, so the main tool stays small if you don't need it.
 

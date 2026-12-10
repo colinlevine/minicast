@@ -1,6 +1,6 @@
 # minicast
 
-Cast a local video file to a Chromecast or Google TV and control it with the TV remote: play/pause, D-pad seeking, scrub bar. No phone app, no GUI. The TV's own player handles playback, and this tool just serves the file over your network.
+Cast a local video or audio file to a Chromecast or Google TV and control it with the TV remote: play/pause, D-pad seeking, scrub bar. No phone app, no GUI. The TV's own player handles playback, and this tool just serves the file over your network.
 
 Works on Windows and Linux. The computer and the TV must be on the same network. WSL2 is not supported by default, because its virtual network hides it from the TV.
 
@@ -56,16 +56,19 @@ minicast movie.mp4 --device "Living Room TV"
 
 ### Supported formats
 
-Chromecast plays these natively: **H.264 + AAC in MP4**, or **VP8/VP9 + Opus/Vorbis in WebM**. If [ffmpeg](https://ffmpeg.org/) is installed, minicast checks the file and warns you when it may not play.
+Chromecast plays these natively: **H.264 + AAC in MP4**, **VP8/VP9 + Opus/Vorbis in WebM**, and **MP3 / WAV** audio. If [ffmpeg](https://ffmpeg.org/) is installed, minicast checks the file and warns you when it may not play.
 
 ## Captions
 
-A `.srt` file with the same name as the video (`movie.srt` next to `movie.mp4`) is shown on the TV automatically. Use `--subs path/to/file.srt` for a different file.
+A `.srt` file with the same name as the video or audio file (`movie.srt` next to `movie.mp4`, or `podcast.srt` next to `podcast.mp3` / `podcast.wav`) is shown on the TV automatically. Use `--subs path/to/file.srt` for a different file.
 
-No captions? With caption generation installed (see [Install](#install), step 2), minicast can generate them from the video's audio:
+Because Chromecast's default player only renders captions on video streams, casting an `.mp3` or `.wav` with captions automatically wraps it in a temporary black MP4 (requires [ffmpeg](https://ffmpeg.org/)) so the captions appear on screen and clean up on exit.
+
+No captions? With caption generation installed (see [Install](#install), step 2), minicast can generate them from the audio:
 
 ```sh
 minicast movie.mp4 --make-captions     # makes movie.srt if it's missing, then casts
+minicast podcast.mp3 --make-captions   # works for audio files (.mp3, .wav) too
 minicast-captions movie.mp4            # only makes movie.srt
 ```
 

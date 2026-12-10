@@ -1,7 +1,7 @@
-"""Generate one-line SRT captions for a video with faster-whisper (GPU if available, else CPU).
+"""Generate one-line SRT captions for a video or audio file with faster-whisper (GPU if available, else CPU).
 
-usage: minicast-captions <video> [--out captions.srt]   (or: python captions/make_srt.py ...)
-Writes <video name>.srt next to the video by default, which minicast picks up automatically.
+usage: minicast-captions <file> [--out captions.srt]   (or: python captions/make_srt.py ...)
+Writes <file name>.srt next to the file by default, which minicast picks up automatically.
 """
 import argparse, glob, os, queue, shutil, subprocess, sys, threading, time
 
@@ -95,9 +95,9 @@ def load_model():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Generate one-line SRT captions for a video.")
-    ap.add_argument("video")
-    ap.add_argument("--out", help="output .srt (default: next to the video)")
+    ap = argparse.ArgumentParser(description="Generate one-line SRT captions for a video or audio file.")
+    ap.add_argument("video", metavar="file", help="path to the video or audio file")
+    ap.add_argument("--out", help="output .srt (default: next to the file)")
     args = ap.parse_args()
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg is required: winget install ffmpeg (Windows, then open a new terminal) "
